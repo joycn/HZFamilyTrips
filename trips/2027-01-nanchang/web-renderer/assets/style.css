@@ -27,3 +27,12 @@ body{margin:0;background:#f6f1e7;color:#273d3c;font:16px/1.8 system-ui,sans-seri
 .d1{background:#a45b2c}.d2{background:#26776b}.d3{background:#365e98}
 @media(max-width:500px){.map-toolbar button{padding:8px 12px}#overview-route{max-height:260px}}
 @media print{#overview-route{max-height:none;overflow:visible}}
+.guide{border:0;border-left:3px solid #26776b;border-radius:6px;padding:10px 13px;background:#f0f7f4;line-height:1.65;overflow-wrap:anywhere}
+.guide.restaurant{background:#fff5e9;border-color:#a45b2c}
+.guide.station{background:#f0f5ff;border-color:#365e98}
+.guide summary{font-size:16px}
+.guide small,.guide strong{display:block;margin-top:8px;color:#254a48}
+.guide p,.leaflet-popup-content .guide p{margin:3px 0 9px}
+.leaflet-popup-content .guide{font-size:14px}
+.leaflet-popup-content{overflow-wrap:anywhere}
+@media print{details[open]{break-inside:auto}.guide strong{break-after:avoid}}

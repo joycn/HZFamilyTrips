@@ -37,11 +37,6 @@ def normalize(raw):
             if i not in citydays[p['city']]: citydays[p['city']].append(i)
     r['cityDays']=citydays
     r.setdefault('coordinateNote','点位为位置示意；虚线表示访问顺序，不是实际道路。底图需联网。')
-    budget=d['budget']; items=budget['items']
-    assert all(isinstance(x['amount'],(int,float)) and math.isfinite(x['amount']) and x['amount']>=0 for x in items), 'invalid budget'
-    budget['total']=round(sum(x['amount'] for x in items),2)
-    count=d.get('travelerCount')
-    budget['perPerson']=round(budget['total']/count,2) if isinstance(count,int) and count>0 else None
     drive=d.get('drivingSummary')
     if drive:
         assert [x['date'] for x in drive['days']]==[x['date'] for x in days], 'driving dates must cover all days'
@@ -68,25 +63,38 @@ def normalize(raw):
     return d
 
 def render(d):
-    b=d['budget']; total=f"{b['total']:,.2f}"; title=esc(d['title'])
+    title=esc(d['title'])
     css=(ASSETS/'style.css').read_text(); modal=(ASSETS/'city-dialog.html').read_text()
     out=['<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>'+css+'</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""></head><body><main>']
-    out.append('<header><h1>'+title+'</h1>'+paragraphs([d.get('dateRange',d['days'][0]['date']+' — '+d['days'][-1]['date']),d['travelers'],' → '.join(d.get('route',[x['name'] for x in d['overview']['stops']])), '已知住宿及市内预算（不含往返票款） ¥'+total])+'<nav><a href="#route-map">路线地图</a><a href="#days">每日行程</a><a href="#transport">车次与交通</a><a href="#booking">预约及零辣提示</a><a href="#stay">住宿</a><a href="#budget">预算</a></nav></header>')
+    out.append('<header><h1>'+title+'</h1>'+paragraphs([d.get('dateRange',d['days'][0]['date']+' — '+d['days'][-1]['date']),d['travelers'],' → '.join(d.get('route',[x['name'] for x in d['overview']['stops']]))])+'<nav><a href="#route-map">路线地图</a><a href="#days">每日行程</a><a href="#food">不辣餐厅</a><a href="#guide-tang">666 路</a><a href="#transport">交通</a><a href="#booking">预约及零辣提示</a></nav></header>')
     if d.get('summary'): out.append('<div class="note">'+esc(d['summary'])+'</div>')
     out.append('<section id="route-map"><h2>南昌路线地图</h2><div class="map-toolbar" id="map-tabs" aria-label="选择日期"></div><div id="trip-map" role="region" aria-label="景点及每日路线地图">地图加载中；完整行程见下方。</div><p id="map-status">点击地点标记查看介绍和高德导航。</p><p><a data-city="南昌" href="#city=南昌">查看地图＋时间表的详细弹窗 →</a></p><div id="overview-route"><h3>地点与路线</h3><ol id="top-route-list"></ol></div><p id="city-fallback" hidden><label for="city-select">选择城市：</label><select id="city-select"><option value="">请选择城市</option></select></p><p><span class="legend-dot d1"></span>1/1 市区　<span class="legend-dot d2"></span>1/2 海昏侯　<span class="legend-dot d3"></span>1/3 返程</p><small>'+esc(d['dailyRoutes']['coordinateNote'])+'</small></section><h2 id="days">每日行程</h2>')
+    from urllib.parse import quote
+    points=d['dailyRoutes']['points']
+    def card(pid,p):
+        query=p.get('navigationQuery') or p['name']
+        title,url=p['ref']
+        out.append('<details class="guide '+esc(p['kind'])+'" id="guide-'+esc(pid)+'"><summary>'+esc(p['name'])+'<small>'+esc(p['slot'])+'</small></summary><p>'+esc(p['address'])+' · <a target="_blank" rel="noopener noreferrer" href="https://www.amap.com/search?query='+esc(quote(query))+'">导航 ↗</a></p>')
+        for t,bod in p['guide']:
+            out.append('<strong>'+esc(t)+'</strong><p>'+esc(bod)+'</p>')
+        if safe_url(url):
+            out.append('<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(title)+' ↗</a>')
+        out.append('</details>')
     for day in d['days']:
         out.append('<details open><summary>'+esc(day['date']+' '+day['weekday']+'｜'+day['theme'])+'</summary><p class="tag">夜宿：'+esc(day['stay'])+'</p>')
         out.extend('<p><b>'+esc(a['time'])+'</b>　'+esc(a['description'])+'</p>' for a in day['activities'])
-        meals=[(pid,d['dailyRoutes']['points'][pid]) for pid in dict.fromkeys(d['dailyRoutes']['days'][d['days'].index(day)]['stops']) if d['dailyRoutes']['points'][pid].get('kind')=='restaurant']
-        if meals:
-            out.append('<section class="daily-restaurants"><h3>当天餐厅与导航</h3><ul>')
-            for pid,p in meals:
-                from urllib.parse import quote
-                query=p.get('navigationQuery') or (p['city']+' '+p['name'])
-                out.append('<li><b>餐饮 · '+esc(p['name'])+'</b><br>'+esc(p.get('address','地址待确认'))+'<br><small>'+('地点位置示意，入口以导航为准' if p.get('p') is not None else '坐标待核，地图暂不标点')+'</small> · <a target="_blank" rel="noopener noreferrer" href="https://www.amap.com/search?query='+esc(quote(query))+'">按店名导航 ↗</a></li>')
-            out.append('</ul></section>')
         out.append('</details>')
-    out.append('<h2 id="transport">车次与市内交通</h2>'+paragraphs(d.get('transport_notes',[])))
+        stops=dict.fromkeys(d['dailyRoutes']['days'][d['days'].index(day)]['stops'])
+        for pid in stops:
+            if points[pid].get('guide') and points[pid]['kind']!='restaurant':
+                card(pid,points[pid])
+    out.append('<h2 id="food">每天吃什么 · 不辣点单</h2><p>点开店名看地址、三人份菜品和本地推荐出处。请店家确认原汤、腌料和浇头都没有辣椒，胡椒也不放。</p>')
+    for day in d['dailyRoutes']['days']:
+        out.append('<h3>'+esc(day['date'][5:].replace('-','/'))+'</h3>')
+        for pid in dict.fromkeys(day['stops']):
+            if points[pid]['kind']=='restaurant':
+                card(pid,points[pid])
+    out.append('<h2 id="transport">市内交通</h2>'+paragraphs(d.get('transport_notes',[])))
     for booking in d.get('bookings',[]):
         out.append('<article>'+paragraphs([booking.get('date','')+' '+booking.get('number',''),booking.get('from','')+' → '+booking.get('to',''),booking.get('departure','')+' — '+booking.get('arrival',''),booking.get('status','待核')])+'</article>')
     drive=d.get('drivingSummary')
@@ -94,20 +102,12 @@ def render(d):
         out.append('<p>'+esc(drive.get('note','估算，非实时导航'))+'</p><div class="scroll"><table><tr><th>日期</th><th>路线</th><th>里程</th><th>驾驶时长</th></tr>')
         out.extend('<tr>'+''.join('<td>'+esc(x[k])+'</td>' for k in ['date','route','distance','duration'])+'</tr>' for x in drive['days'])
         out.append('</table></div><p>合计：'+esc(drive.get('total','待核'))+'</p>')
-    out.append('<h2 id="stay">住宿安排</h2><div class="grid">')
-    for hotel in d.get('hotels',[]):
-        out.append('<article><h3>'+esc(hotel['city']+'｜'+hotel['dates'])+'</h3>')
-        out.append(paragraphs([hotel[k] for k in ['name','address','area','target','status','bookingDetails','reason','cancellation','extensionStatus'] if hotel.get(k)]))
-        out.append('</article>')
-    out.append('</div><h2 id="budget">预算与金额口径</h2><div class="scroll"><table><tr><th>类别</th><th>口径</th><th>可靠度</th><th>金额</th></tr>')
-    out.extend('<tr>'+''.join('<td>'+esc(x.get(k,''))+'</td>' for k in ['category','description','reliability','amount'])+'</tr>' for x in b['items'])
-    out.append('</table></div><p>已知住宿及市内预算小计 ¥'+total+(('；人均 ¥'+str(b['perPerson'])) if b['perPerson'] is not None else '')+'</p>'+paragraphs([b.get('range','动态费用以最终订单为准。')]))
     out.append('<h2 id="booking">预约、零辣点餐与实用提示</h2>'+paragraphs([str(x) for x in d.get('weather',{}).values() if x])+paragraphs(d.get('tips',[]))+'<h2>来源</h2>')
     out.extend('<p><a target="_blank" rel="noopener noreferrer" href="'+esc(x['url'])+'">'+esc(x['title'])+'</a></p>' for x in d.get('sources',[]) if safe_url(x.get('url')))
     out.append('<button onclick="window.print()">打印 / 保存PDF</button></main>'+modal)
     payload=json.dumps(d,ensure_ascii=False).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
     out.append('<script type="application/json" id="daily-route-data">'+payload+'</script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>')
-    out.extend('<script>'+ (ASSETS/name).read_text()+'</script>' for name in ['overview.js','city.js'])
+    out.extend('<script>'+ (ASSETS/name).read_text()+'</script>' for name in ['guides.js','overview.js','city.js'])
     out.append('<script>window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(x=>x.open=true));</script></body></html>')
     return '\n'.join(out)
 

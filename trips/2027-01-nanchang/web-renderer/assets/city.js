@@ -39,6 +39,7 @@
       if(p.address)li.append(el('small','地址：'+p.address));
       li.append(el('small',!mapped(p)?'坐标待核 · 地图暂不标点':p.approx?'待确认具体位置 · 区域示意':'地点位置示意 · 入口以导航为准'));
       if(p.navigationQuery || !p.approx)li.append(link(p.navigationQuery || p.name));
+      if(p.guide)li.append(tripGuide(p));
       if(i<r.legs.length){const leg=el('p','↓ '+r.legs[i]);leg.className='route-leg';li.append(leg);}
       routes.append(li);
     });
@@ -47,9 +48,10 @@
     layer.clearLayers();const missing=r.stops.filter((id,i,a)=>a.indexOf(id)===i&&!mapped(points[id]));status.textContent=config.coordinateNote+(missing.length?' 本次有'+missing.length+'处地点未标点，地址和导航见下方。':'');
     const unique=new Map();r.stops.forEach((id,i)=>{if(!unique.has(id))unique.set(id,[]);unique.get(id).push(i+1);});
     unique.forEach((numbers,id)=>{const p=points[id];if(!mapped(p))return;const pop=el('div');pop.append(el('b',numbers.join(' / ')+' · '+p.name),el('p','安排日期：'+visitDates(id)),el('p',p.note || (p.approx?'坐标未核验，标记仅表示区域':'位置示意，具体入口以导航为准')));if(p.navigationQuery || !p.approx)pop.append(link(p.navigationQuery || p.name));
-      L.marker(p.p,{title:p.name,icon:L.divIcon({className:restaurants.has(id)?'trip-pin restaurant-pin':'trip-pin',html:'<span>'+(restaurants.has(id)?'🍴':numbers.join('/'))+'</span>',iconSize:[34,34],iconAnchor:[17,17]})}).addTo(layer).bindPopup(pop).bindTooltip(el('span',prefix(id)+p.name+' · '+visitDates(id)),{permanent:sights.has(id)||restaurants.has(id),direction:'top',offset:[0,-18],className:restaurants.has(id)?'city-restaurant-label':'city-sight-label'});
+      if(p.guide)pop.append(tripGuide(p,true));
+      L.marker(p.p,{title:p.name,icon:L.divIcon({className:restaurants.has(id)?'trip-pin restaurant-pin':'trip-pin',html:'<span>'+(restaurants.has(id)?'🍴':numbers.join('/'))+'</span>',iconSize:[34,34],iconAnchor:id==='zong'?[-17,17]:[17,17]})}).addTo(layer).bindPopup(pop,{maxHeight:245,minWidth:210,maxWidth:260}).bindTooltip(el('span',prefix(id)+p.name+' · '+visitDates(id)),{permanent:false,direction:'top',offset:[0,-18],className:restaurants.has(id)?'city-restaurant-label':'city-sight-label'});
     });
-    r.legs.forEach((label,i)=>{if(!mapped(points[r.stops[i]])||!mapped(points[r.stops[i+1]]))return;const color=/航班|飞机|飞行/.test(label)?'#8653ad':/动车|高铁|火车|铁路|卧铺/.test(label)?'#2563a6':'#bd641f';const pop=el('div',label);L.polyline([points[r.stops[i]].p,points[r.stops[i+1]].p],{color,weight:4,dashArray:'7 6'}).addTo(layer).bindPopup(pop);});
+    r.legs.forEach((label,i)=>{if(!mapped(points[r.stops[i]])||!mapped(points[r.stops[i+1]]))return;const color=/航班|飞机|飞行/.test(label)?'#8653ad':/动车|高铁|火车|铁路|卧铺/.test(label)?'#2563a6':'#bd641f';const pop=el('div',label);L.polyline([points[r.stops[i]].p,points[r.stops[i+1]].p],{color,weight:4,dashArray:'7 6'}).addTo(layer).bindPopup(pop,{maxHeight:245,minWidth:210,maxWidth:260});});
     requestAnimationFrame(fit);
   }
   function open(name,index){
