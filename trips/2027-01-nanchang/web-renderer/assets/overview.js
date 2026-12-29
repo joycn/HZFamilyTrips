@@ -20,10 +20,10 @@
     const indices=index===-1?days.map((_,i)=>i):[index];
     tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.day)===index)));
     list.replaceChildren();
-    if(map)for(const [label,i,ids] of [['老城放大',0,['street','museum8','wanshou','tian']],['园区放大',1,['haihun','haihunmuseum','tomb']]]){
-      let b=document.getElementById('zoom-'+i);
+    if(map)for(const [label,i,ids] of [['老城放大',0,['street','museum8','wanshou','tian']],['园区放大',1,['haihun','haihunmuseum','tomb']],['市区放大',1,['hotel','tang','bayi']]]){
+      let b=document.getElementById('zoom-'+label);
       if(!b){
-        b=el('button',label);b.type='button';b.id='zoom-'+i;
+        b=el('button',label);b.type='button';b.id='zoom-'+label;
         b.onclick=()=>map.fitBounds(ids.map(id=>points[id].p),{padding:[45,45],maxZoom:17});
         tabs.append(b);
       }
