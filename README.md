@@ -1,5 +1,13 @@
 # HZFamilyTrips
 
+## 2027 元旦 · 南昌 3日
+
+[南昌完整行程与地图](https://joycn.github.io/HZFamilyTrips/trips/2027-01-nanchang/)
+
+2027年1月1日—3日，杭州东往返南昌西。1/1江西省博物馆、滕王阁、万寿宫、八一广场，1/2海昏侯，1/3返程。含零辣美食、预约提醒、每日地图、交通和住宿；票款金额未提供，预算不含往返票款。生成器在 `trips/2027-01-nanchang/web-renderer/`。
+
+## 2026 宁夏、兰州
+
 [完整行程与地图](https://joycn.github.io/HZFamilyTrips/trips/2026-09-ningxia-lanzhou/)
 
 2026年9月26日—10月5日，2大2小。杭州→郑州→银川→吴忠→中卫→固原→兰州→杭州。

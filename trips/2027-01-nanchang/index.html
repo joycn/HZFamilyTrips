@@ -1,0 +1,261 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>南昌 · 海昏侯与赣鄱文化 3日</title><style>body{margin:0;background:#f6f1e7;color:#273d3c;font:16px/1.8 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:28px}header{background:#254a48;color:#fff;padding:38px;border-radius:20px}h1{font-size:clamp(28px,5vw,44px);line-height:1.25}h2{margin-top:38px}a{color:#a45b2c}header a{color:#ffe3b8}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}article,details{background:white;border:1px solid #ddd6c9;padding:20px;border-radius:14px;margin:12px 0}summary{cursor:pointer;font-size:19px;font-weight:700}.tag{color:#a45b2c}.note{background:#e7eadf;border-left:4px solid #a45b2c;padding:16px;margin:20px 0}table{width:100%;border-collapse:collapse;background:white}td,th{padding:13px;text-align:left;border-bottom:1px solid #ddd}small{color:#60706d}.scroll{overflow-x:auto}nav{display:flex;gap:18px;flex-wrap:wrap}button{padding:10px 20px;border:0;border-radius:8px;background:#e5c390;color:#203e3b;cursor:pointer}@media print{body{background:white}main{padding:0}button{display:none}details{break-inside:avoid}header{background:#fff;color:#254a48}}@media(max-width:500px){main{padding:14px}header{padding:24px}td,th{padding:8px;font-size:14px}}#trip-map{height:480px;width:100%;margin-top:16px;border-radius:14px;background:#e4e9df;z-index:0}.map-toolbar button[aria-pressed="true"]{background:#254a48;color:white}.trip-pin span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#254a48;color:white;border:2px solid white;box-shadow:0 2px 6px #555;font-weight:700}.map-legend{margin-bottom:0}@media(max-width:500px){#trip-map{height:390px}}@media print{#trip-map{height:360px}.map-toolbar{display:none}}
+
+#city-journey{box-sizing:border-box;width:min(1120px,96vw);max-height:92vh;padding:0;border:1px solid #ddd6c9;border-radius:18px;background:#f6f1e7;color:#273d3c;font:16px/1.8 system-ui}
+#city-journey::backdrop{background:#152b2bcc;backdrop-filter:blur(3px)}
+.city-open{overflow:hidden}.city-dialog-head{position:sticky;top:0;background:#254a48;color:white;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;z-index:1001;gap:12px}.city-dialog-head h2{margin:0;font-size:24px}
+.city-dialog-body{padding:20px 24px}#city-dates{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+#city-dates [aria-pressed=true],.city-map-tools [aria-pressed=true]{background:#254a48;color:white}
+#city-map{height:390px;border-radius:12px;z-index:0;background:#e4e9df}.city-map-tools{display:flex;gap:10px;margin-bottom:12px}
+.city-columns{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:22px}
+#city-route-list{padding-left:28px}#city-route-list li{padding:10px 0 0}#city-route-list small{display:block}.route-leg{color:#a45b2c;font-size:14px;margin:8px 0}.city-timeline h4{margin:0}.city-timeline p{margin:8px 0}.city-timeline article{padding:16px}
+.city-card-title{padding:0;background:transparent;font:inherit;color:inherit;text-align:left}.city-card-title:hover,.city-spot-link:hover{text-decoration:underline}
+.city-spot-link{display:block;background:transparent;padding:3px 0;text-align:left;color:#a45b2c;text-decoration:underline;font:inherit}.city-card-cta{margin-top:18px;width:100%;text-align:left}
+@media(max-width:600px){#city-journey{width:100vw;max-height:100dvh;height:100dvh;border-radius:0}.city-dialog-head,.city-dialog-body{padding:14px}.city-columns{grid-template-columns:1fr}#city-map{height:320px}.city-dialog-head h2{font-size:21px}}
+@media print{#city-journey[open]{position:absolute;max-height:none;height:auto;width:100%;overflow:visible}.city-open main{display:none}}
+
+.city-sight-label{font-size:12px;font-weight:600;color:#254a48;border-color:#bda77d;white-space:normal;max-width:180px;text-align:center}#city-dates button:first-child{border:1px solid #254a48}
+.popup-city-link{display:block;background:#254a48;color:white!important;padding:10px 12px;border-radius:8px;text-decoration:none;line-height:1.5}.popup-city-link:hover{background:#38615e}
+.restaurant-pin span{background:#a45b2c;border-radius:8px}.city-restaurant-label{font-size:12px;color:#87441d;border-color:#d4a46d;white-space:normal;max-width:180px;text-align:center}.daily-restaurants{border-top:1px solid #ddd6c9;margin-top:18px}.daily-restaurants li{margin:12px 0;overflow-wrap:anywhere}
+
+.map-toolbar{display:flex;gap:8px;flex-wrap:wrap}
+#overview-route{background:white;border:1px solid #ddd6c9;border-radius:14px;padding:8px 20px;margin:12px 0;max-height:340px;overflow:auto}
+#top-route-list{padding-left:16px;list-style:none}
+#top-route-list .map-stop{border-bottom:1px solid #e7e2d9;padding:10px 0}
+#top-route-list .map-stop small{display:block;line-height:1.65}
+#top-route-list .route-heading{color:#254a48;font-weight:bold;margin-top:18px}
+.legend-dot{width:12px;height:12px;border-radius:50%;display:inline-block;margin-right:5px}
+.d1{background:#a45b2c}.d2{background:#26776b}.d3{background:#365e98}
+@media(max-width:500px){.map-toolbar button{padding:8px 12px}#overview-route{max-height:260px}}
+@media print{#overview-route{max-height:none;overflow:visible}}
+</style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""></head><body><main>
+<header><h1>南昌 · 海昏侯与赣鄱文化 3日</h1><p>2027年1月1日 08:37杭州东出发 — 1月3日 13:45参考到达杭州东</p><p>3人 · 2晚 · 不吃辣（零辣）</p><p>杭州 → 南昌 → 杭州</p><p>已知住宿及市内预算（不含往返票款） ¥2,593.84</p><nav><a href="#route-map">路线地图</a><a href="#days">每日行程</a><a href="#transport">车次与交通</a><a href="#booking">预约及零辣提示</a><a href="#stay">住宿</a><a href="#budget">预算</a></nav></header>
+<div class="note">先预约江西省博物馆和海昏侯；1月1日市区人文经典，1月2日整天留给海昏侯，1月3日早返。博物馆预约未完成；秋水广场喷泉及南昌之星摩天轮停修不安排。</div>
+<section id="route-map"><h2>南昌路线地图</h2><div class="map-toolbar" id="map-tabs" aria-label="选择日期"></div><div id="trip-map" role="region" aria-label="景点及每日路线地图">地图加载中；完整行程见下方。</div><p id="map-status">点击地点标记查看介绍和高德导航。</p><p><a data-city="南昌" href="#city=南昌">查看地图＋时间表的详细弹窗 →</a></p><div id="overview-route"><h3>地点与路线</h3><ol id="top-route-list"></ol></div><p id="city-fallback" hidden><label for="city-select">选择城市：</label><select id="city-select"><option value="">请选择城市</option></select></p><p><span class="legend-dot d1"></span>1/1 市区　<span class="legend-dot d2"></span>1/2 海昏侯　<span class="legend-dot d3"></span>1/3 返程</p><small>点位为参考位置（高德坐标转换为 WGS84；省博采用 OpenStreetMap 新馆点位），海昏侯游客中心为区域示意、个别餐厅坐标未核实不标点。彩色虚线只连接到访顺序，不是实际道路；请用高德导航抵达正确入口。</small></section><h2 id="days">每日行程</h2>
+<details open><summary>2027-01-01 周五｜到南昌 · 省博＋滕王阁＋老城夜游</summary><p class="tag">夜宿：南昌红谷滩铜锣湾广场亚朵酒店</p>
+<p><b>07:40–08:00</b>　建议到杭州东站，留出元旦安检进站时间。G213 08:37杭州东发车，公开时刻参考10:38到南昌西（到站以12306为准）。</p>
+<p><b>10:38–12:40</b>　南昌西站出站打车去酒店，公开路线距离约14.3公里、正常行车约21分钟；假日另留40–60分钟含等车。先寄存行李（入住时间向前台确认），附近/T16商圈简餐：原味瓦罐汤＋不辣汤粉或不辣拌粉，尽量12:40前出发。</p>
+<p><b>13:00–15:15｜必须预约</b>　江西省博物馆新馆（红谷滩赣江北大道698号），重点青铜器、江西古代历史和陶瓷，挑重点展厅，走累了休息。元旦9:00–17:00、16:00停止入馆；微信小程序“江博预约”，每日20:00可开始预约，今天就查1月1日场次。</p>
+<p><b>15:15–16:00</b>　打车跨赣江去滕王阁，约6.2公里（正常行车约9分钟），节日安排45分钟给路况和排队。</p>
+<p><b>16:00–17:20｜滕王阁</b>　日间登阁、读《滕王阁序》、看赣江与两岸。通常17:30停止检票、18:00闭园，元旦票种及时间以官方购票页面为准；若晚到，改北园/外观，不影响八一广场。</p>
+<p><b>17:30–18:10｜晚餐</b>　万方圆拌粉瓦罐汤（滕王阁附近；店址参考榕门路229号）。点现做零辣拌粉、鸡蛋/皮蛋肉饼瓦罐汤；若浇头已辣腌，不吃浇头，换清汤米粉。</p>
+<p><b>18:15–19:00</b>　万寿宫历史文化街区＋珠宝街，老城夜景、白糖糕和原味绿豆饼、小平夫妻粽子（询问馅料不辣）。人多则少逛，不排长队。</p>
+<p><b>19:00–19:45｜可选</b>　八一起义纪念馆（与万寿宫相邻）。地铁官方介绍常规夜场至21:00、20:30停止入馆，但元旦实际夜场和预约名额以官方公众号为准。无票则直接去八一广场。</p>
+<p><b>20:00–20:40</b>　八一广场看纪念塔、军史浮雕及城市夜景；老城步行距离累积较多，广场前一段可乘地铁1号线或打车。返酒店办理入住、休息。</p>
+<section class="daily-restaurants"><h3>当天餐厅与导航</h3><ul>
+<li><b>餐饮 · 万方圆拌粉瓦罐汤（滕王阁店）</b><br>东湖区榕门路229号（公开报道地址，出发前核实）<br><small>坐标待核，地图暂不标点</small> · <a target="_blank" rel="noopener noreferrer" href="https://www.amap.com/search?query=%E5%8D%97%E6%98%8C%20%E4%B8%87%E6%96%B9%E5%9C%86%E6%8B%8C%E7%B2%89%E7%93%A6%E7%BD%90%E6%B1%A4%20%E6%BB%95%E7%8E%8B%E9%98%81">按店名导航 ↗</a></li>
+<li><b>餐饮 · 珠宝街 · 小平夫妻粽子／陈记手工绿豆饼</b><br>西湖区珠宝街；陈记绿豆饼公开地址为珠宝街71号<br><small>坐标待核，地图暂不标点</small> · <a target="_blank" rel="noopener noreferrer" href="https://www.amap.com/search?query=%E5%8D%97%E6%98%8C%20%E5%8D%97%E6%98%8C%E7%8F%A0%E5%AE%9D%E8%A1%97">按店名导航 ↗</a></li>
+</ul></section>
+</details>
+<details open><summary>2027-01-02 周六｜海昏侯考古一日 · 金色海昏与墓园</summary><p class="tag">夜宿：南昌红谷滩铜锣湾广场亚朵酒店</p>
+<p><b>07:15–08:00</b>　早餐：酒店订单含1份，其余早餐向酒店确认；可吃鸡蛋、米粉清汤、包子和豆浆，带水与不辣便餐。</p>
+<p><b>08:00–09:30</b>　提前约车/包车直达海昏侯游客中心（新建区紫金大道1号）。按区域定位测算单程约48公里、通常约53分钟，元旦留90分钟；提前商量返程接车时间，不建议临时依赖园区网约车。</p>
+<p><b>09:30–12:00｜海昏侯博物馆</b>　到游客中心核验票、乘景区观光车至遗址博物馆。先参观金色海昏、书香海昏、丹漆海昏等核心展陈，重点看马蹄金、金饼、简牍与刘贺故事。可现场询问官方讲解。</p>
+<p><b>12:00–12:45｜午餐</b>　园区海昏食邑或现场餐饮区，优先清汤米粉、蒸蛋、米饭与清炒菜。确认餐底不含辣椒或辣酱；若无法做无辣便用自带食物。</p>
+<p><b>12:45–14:40</b>　乘观光车参观墎墩苑（刘贺墓园）及开放的遗址展示区，理解墓葬结构和考古过程；按现场开放顺序为准，留交通与休息时间。</p>
+<p><b>14:40–16:30</b>　回游客中心，约车返市区。通常园区9:00–17:00、16:00停止入园；全价票60元，观光车15元/人参考，优惠按实际适用条件核价。</p>
+<p><b>17:30–19:00｜晚餐</b>　堂瓦里（第一街区店）候选：瓦罐汤、江西粉蒸肉、白糖糕，配一份现做无辣青菜；必须先询问粉蒸肉腌料是否带辣，不能改则换蒸蛋/清汤粉。餐厅赣菜普遍偏辣，无法保证零辣就换酒店附近清汤餐。</p>
+<p><b>19:00以后</b>　早点休息，整理行李。秋水广场喷泉12/31–1/11停修，南昌之星摩天轮自11/2暂停至另行公告，均不列入行程；不为夜游跨城折返。</p>
+<section class="daily-restaurants"><h3>当天餐厅与导航</h3><ul>
+<li><b>餐饮 · 海昏食邑／园区餐饮区</b><br>海昏侯国遗址公园内<br><small>坐标待核，地图暂不标点</small> · <a target="_blank" rel="noopener noreferrer" href="https://www.amap.com/search?query=%E5%8D%97%E6%98%8C%20%E6%B5%B7%E6%98%8F%E4%BE%AF%E5%9B%BD%E9%81%97%E5%9D%80%E5%85%AC%E5%9B%AD%20%E6%B5%B7%E6%98%8F%E9%A3%9F%E9%82%91">按店名导航 ↗</a></li>
+<li><b>餐饮 · 堂瓦里·传统赣菜（第一街区店）</b><br>红谷滩区江报路红谷凯旋1期6栋1层114室<br><small>坐标待核，地图暂不标点</small> · <a target="_blank" rel="noopener noreferrer" href="https://www.amap.com/search?query=%E5%8D%97%E6%98%8C%20%E5%A0%82%E7%93%A6%E9%87%8C%20%E7%AC%AC%E4%B8%80%E8%A1%97%E5%8C%BA%E5%BA%97">按店名导航 ↗</a></li>
+</ul></section>
+</details>
+<details open><summary>2027-01-03 周日｜预留车站缓冲 · 返回杭州</summary><p class="tag">夜宿：返程，不住宿</p>
+<p><b>07:15–08:20</b>　早餐、退房、检查贵重物品与行李。订单仅含1份早餐，提前准备其他人早餐。</p>
+<p><b>08:45–09:45</b>　目标08:45乘车从酒店前往南昌西站，路线参考约15.7公里/24分钟，不含节日拥堵；目标09:45前完成到站，距发车约1小时。</p>
+<p><b>10:49–13:45（到达参考）</b>　T1352 南昌西→杭州东，截图确认10:49发车；公开时刻参考13:45到达，最终以12306为准。当天不加景点。</p>
+</details>
+<h2 id="transport">车次与市内交通</h2><p>车次发车时间来自订单截图，2个到站时刻来自公开参考时刻，均请以12306最终通知为准。</p><p>建议南昌西—酒店及跨江打车，老城区步行/地铁1号线，海昏侯提前预约往返车辆。</p><p>路线查询（参考坐标）：1/1南昌西→酒店→省博→滕王阁约23.2km/36分钟（正常行车，未含等待、排队及游玩）；滕王阁→万寿宫→八一馆→八一广场步行约4.9km/58分钟，可把最后一段改地铁；1/2海昏侯往返区域约96.5km/105分钟；1/3返程上站约15.7km/24分钟。以上路线非实时、海昏侯入口位置须现场导航；每日时间表已预留节日缓冲。</p>
+<article><p>2027-01-01 G213</p><p>杭州东 → 南昌西</p><p>08:37 — 10:38（参考）</p><p>已支付；3张</p></article>
+<article><p>2027-01-03 T1352</p><p>南昌西 → 杭州东</p><p>10:49 — 13:45（参考）</p><p>已支付；3张</p></article>
+<h2 id="stay">住宿安排</h2><div class="grid">
+<article><h3>南昌｜1/1—1/3（2晚）</h3>
+<p>南昌红谷滩铜锣湾广场亚朵酒店</p><p>丰和中大道1859号</p><p>已确认，实付843.84元</p><p>行政双床房、含1份早餐、订单标注2人入住。火车订单为3人，请出发前确认第三位入住规则、早餐与可能补费。</p>
+</article>
+</div><h2 id="budget">预算与金额口径</h2><div class="scroll"><table><tr><th>类别</th><th>口径</th><th>可靠度</th><th>金额</th></tr>
+<tr><td>2晚住宿</td><td>酒店实付，早餐与第三位入住可能补差</td><td>已确认订单</td><td>843.84</td></tr>
+<tr><td>往返火车</td><td>车票已支付，截图没有金额，本项不计入合计</td><td>金额未提供（非0元票价）</td><td>0</td></tr>
+<tr><td>打车/海昏侯包车</td><td>节日三人往返接驳占位；需现场询价</td><td>估算</td><td>600</td></tr>
+<tr><td>餐饮</td><td>3人两晚三天，含简餐与零辣赣菜</td><td>估算</td><td>500</td></tr>
+<tr><td>门票/观光车/讲解</td><td>海昏侯、滕王阁等；省博与八一广场免费。儿童优惠、官方讲解等按实核</td><td>估算</td><td>450</td></tr>
+<tr><td>机动</td><td>额外早餐、行李寄存及其他</td><td>估算</td><td>200</td></tr>
+</table></div><p>已知住宿及市内预算小计 ¥2,593.84；人均 ¥864.61</p><p>合计是已付酒店 + 市内可变预算上限占位，不含已支付往返车票（金额未提供），不是最终总费用。</p>
+<h2 id="booking">预约、零辣点餐与实用提示</h2><p>出行前查南昌逐日天气与降雨，冬季赣江边风大。</p><p>保暖外套、雨具、防滑鞋；海昏侯室内外切换，带饮水。</p><p>预约清单：江博预约微信小程序（1/1 13时附近）；海昏侯国景区官方购票小程序（1/2）；滕王阁游客中心官方购票（1/1 日场）；南昌八一起义纪念馆公众号（可选夜场）。均尚未代为预约。</p><p>点餐统一口令：我们完全不吃辣，不要辣椒、辣椒粉、辣椒油、豆瓣酱、辣酱、青红椒和辣味浇头；已经用辣椒腌制或汤底带辣的菜请不要上。请单独做，不是微辣。</p><p>安全零辣优先：清汤米粉、原味瓦罐肉饼汤（问是否加胡椒/辣椒）、原味白糖糕、绿豆饼、无辣粽子、清蒸鱼/蒸蛋；粉蒸肉和拌粉须确认腌料/拌料，水煮、酱板鸭、辣炒粉、藕片默认不选。</p><p>元旦热门景点易售罄，先订三处核心景点：省博、海昏侯、滕王阁；若1/1省博无票，先核1/2午后省博场次和1/1海昏侯余票。若可整体互换，则1/1抵南昌西后直接赴海昏侯（行李寄存提前确认，目标13:00前入园，缩短为重点博物馆和墓园），1/2为市区完整一日；如无法互换，则以实际预约为准，缩减可选景点，不承诺必能入馆。</p><p>建议1/1优先博物馆：若列车晚点，按入馆预约时间直奔省博，先询问馆内寄存或酒店寄存，缩短午餐；若滕王阁日场赶不及看外观。</p><p>公开页面不含姓名、电话、订单号、截图。</p><h2>来源</h2>
+<p><a target="_blank" rel="noopener noreferrer" href="https://m.itouchtv.cn/article/5c1a88aafb3f299049a0227b61b900af">省博元旦开馆与预约公告（江西省博物馆，南昌广播电视台转载）</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://www.ncmtr.com/zdts_1/9.html">南昌地铁1号线沿线景点：八一广场、八一馆、万寿宫、滕王阁</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://nc.bendibao.com/tour/jingdianbao/">海昏侯票价、观光车与开放时段参考</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://train.qunar.com/train/tickets/hangzhoudong-to-nanchangxi/2026-12-28">G213公开时刻参考</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://huoche.qunar.com/train/timetable/T1352">T1352公开时刻参考</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://www.amap.com/place/B0GDHSYGAT">亚朵酒店地址及高德点位</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://mapcarta.com/zh/W971091001">省博新馆 OpenStreetMap 点位</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://www.amap.com/place/B0FFMDGTPG">海昏侯国遗址公园高德区域定位</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://www.amap.com/place/B0FFMAHLBA">海昏侯国遗址博物馆高德点位</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://ditu.amap.com/place/B03170S3JP">滕王阁南门导航参考</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://ditu.amap.com/place/B0FFH2KZQN">万寿宫街区点位</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://ditu.amap.com/place/B031704RAC">八一广场点位</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://www.amap.com/place/B031704VYJ">八一起义纪念馆点位</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://www.amap.com/place/B03170UJ1R">南昌西站点位</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://finance.sina.cn/2024-05-08/detail-inaupqtm0609586.d.html">南昌发布：美食街（白糖糕、瓦罐汤、绿豆饼）</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://www.sohu.com/a/344990251_140600">万方圆滕王阁店及地址（历史报道，营业现况待核）</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://jx.sina.cn/news/2023-05-26/detail-imyvaine4752488.d.html?cid=40742&amp;node_id=40742&amp;oid=5_leso&amp;vt=4">珠宝街与小平夫妻粽子报道</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://gs.ctrip.com/html5/you/foods/nanchang175/18980530.html">堂瓦里第一街区店菜品及地址参考</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://jx.ifeng.com/c/8z9R5XdOc6F">秋水广场喷泉停修通告（2026-12-31至2027-01-11）</a></p>
+<p><a target="_blank" rel="noopener noreferrer" href="https://travel.sohu.com/a/1093919000_393071">南昌之星摩天轮暂停开放公告</a></p>
+<button onclick="window.print()">打印 / 保存PDF</button></main><dialog id="city-journey" aria-labelledby="city-title"><div class="city-dialog-head"><h2 id="city-title">城市每日行程</h2><button id="city-close" type="button" autofocus>返回完整行程</button></div><div class="city-dialog-body"><nav id="city-dates" aria-label="选择行程日期"></nav><div class="city-map-tools"><button id="city-local" type="button" aria-pressed="true">本城范围</button><button id="city-whole" type="button" aria-pressed="false">当天全程</button></div><div id="city-map" role="region" aria-label="当天景点与交通路线地图"></div><p><small id="city-map-status" aria-live="polite"></small></p><p>蓝色：铁路 · 紫色：飞机 · 橙色：自驾／地面接驳／步行。重复到访地点合并显示序号。</p><div class="city-columns"><section id="city-content" aria-live="polite"></section><section><h3>当天完整路线</h3><ol id="city-route-list"></ol></section></div></div></dialog>
+<script type="application/json" id="daily-route-data">{"title": "南昌 · 海昏侯与赣鄱文化 3日", "generationDate": "2026-12-29", "dateRange": "2027年1月1日 08:37杭州东出发 — 1月3日 13:45参考到达杭州东", "travelers": "3人 · 2晚 · 不吃辣（零辣）", "travelerCount": 3, "route": ["杭州", "南昌", "杭州"], "nights": {"南昌": 2}, "summary": "先预约江西省博物馆和海昏侯；1月1日市区人文经典，1月2日整天留给海昏侯，1月3日早返。博物馆预约未完成；秋水广场喷泉及南昌之星摩天轮停修不安排。", "days": [{"date": "2027-01-01", "theme": "到南昌 · 省博＋滕王阁＋老城夜游", "stay": "南昌红谷滩铜锣湾广场亚朵酒店", "stayCity": "南昌", "activities": [{"time": "07:40–08:00", "description": "建议到杭州东站，留出元旦安检进站时间。G213 08:37杭州东发车，公开时刻参考10:38到南昌西（到站以12306为准）。"}, {"time": "10:38–12:40", "description": "南昌西站出站打车去酒店，公开路线距离约14.3公里、正常行车约21分钟；假日另留40–60分钟含等车。先寄存行李（入住时间向前台确认），附近/T16商圈简餐：原味瓦罐汤＋不辣汤粉或不辣拌粉，尽量12:40前出发。"}, {"time": "13:00–15:15｜必须预约", "description": "江西省博物馆新馆（红谷滩赣江北大道698号），重点青铜器、江西古代历史和陶瓷，挑重点展厅，走累了休息。元旦9:00–17:00、16:00停止入馆；微信小程序“江博预约”，每日20:00可开始预约，今天就查1月1日场次。"}, {"time": "15:15–16:00", "description": "打车跨赣江去滕王阁，约6.2公里（正常行车约9分钟），节日安排45分钟给路况和排队。"}, {"time": "16:00–17:20｜滕王阁", "description": "日间登阁、读《滕王阁序》、看赣江与两岸。通常17:30停止检票、18:00闭园，元旦票种及时间以官方购票页面为准；若晚到，改北园/外观，不影响八一广场。"}, {"time": "17:30–18:10｜晚餐", "description": "万方圆拌粉瓦罐汤（滕王阁附近；店址参考榕门路229号）。点现做零辣拌粉、鸡蛋/皮蛋肉饼瓦罐汤；若浇头已辣腌，不吃浇头，换清汤米粉。"}, {"time": "18:15–19:00", "description": "万寿宫历史文化街区＋珠宝街，老城夜景、白糖糕和原味绿豆饼、小平夫妻粽子（询问馅料不辣）。人多则少逛，不排长队。"}, {"time": "19:00–19:45｜可选", "description": "八一起义纪念馆（与万寿宫相邻）。地铁官方介绍常规夜场至21:00、20:30停止入馆，但元旦实际夜场和预约名额以官方公众号为准。无票则直接去八一广场。"}, {"time": "20:00–20:40", "description": "八一广场看纪念塔、军史浮雕及城市夜景；老城步行距离累积较多，广场前一段可乘地铁1号线或打车。返酒店办理入住、休息。"}], "weekday": "周五"}, {"date": "2027-01-02", "theme": "海昏侯考古一日 · 金色海昏与墓园", "stay": "南昌红谷滩铜锣湾广场亚朵酒店", "stayCity": "南昌", "activities": [{"time": "07:15–08:00", "description": "早餐：酒店订单含1份，其余早餐向酒店确认；可吃鸡蛋、米粉清汤、包子和豆浆，带水与不辣便餐。"}, {"time": "08:00–09:30", "description": "提前约车/包车直达海昏侯游客中心（新建区紫金大道1号）。按区域定位测算单程约48公里、通常约53分钟，元旦留90分钟；提前商量返程接车时间，不建议临时依赖园区网约车。"}, {"time": "09:30–12:00｜海昏侯博物馆", "description": "到游客中心核验票、乘景区观光车至遗址博物馆。先参观金色海昏、书香海昏、丹漆海昏等核心展陈，重点看马蹄金、金饼、简牍与刘贺故事。可现场询问官方讲解。"}, {"time": "12:00–12:45｜午餐", "description": "园区海昏食邑或现场餐饮区，优先清汤米粉、蒸蛋、米饭与清炒菜。确认餐底不含辣椒或辣酱；若无法做无辣便用自带食物。"}, {"time": "12:45–14:40", "description": "乘观光车参观墎墩苑（刘贺墓园）及开放的遗址展示区，理解墓葬结构和考古过程；按现场开放顺序为准，留交通与休息时间。"}, {"time": "14:40–16:30", "description": "回游客中心，约车返市区。通常园区9:00–17:00、16:00停止入园；全价票60元，观光车15元/人参考，优惠按实际适用条件核价。"}, {"time": "17:30–19:00｜晚餐", "description": "堂瓦里（第一街区店）候选：瓦罐汤、江西粉蒸肉、白糖糕，配一份现做无辣青菜；必须先询问粉蒸肉腌料是否带辣，不能改则换蒸蛋/清汤粉。餐厅赣菜普遍偏辣，无法保证零辣就换酒店附近清汤餐。"}, {"time": "19:00以后", "description": "早点休息，整理行李。秋水广场喷泉12/31–1/11停修，南昌之星摩天轮自11/2暂停至另行公告，均不列入行程；不为夜游跨城折返。"}], "weekday": "周六"}, {"date": "2027-01-03", "theme": "预留车站缓冲 · 返回杭州", "stay": "返程，不住宿", "activities": [{"time": "07:15–08:20", "description": "早餐、退房、检查贵重物品与行李。订单仅含1份早餐，提前准备其他人早餐。"}, {"time": "08:45–09:45", "description": "目标08:45乘车从酒店前往南昌西站，路线参考约15.7公里/24分钟，不含节日拥堵；目标09:45前完成到站，距发车约1小时。"}, {"time": "10:49–13:45（到达参考）", "description": "T1352 南昌西→杭州东，截图确认10:49发车；公开时刻参考13:45到达，最终以12306为准。当天不加景点。"}], "weekday": "周日"}], "dailyRoutes": {"points": {"station": {"name": "南昌西站", "city": "南昌", "kind": "station", "p": [28.626136, 115.787885], "address": "红谷滩区西站大街1号", "note": "往返均为南昌西，不要去南昌站/南昌东站。", "navigationQuery": "南昌 南昌西站", "approx": true}, "hotel": {"name": "南昌红谷滩铜锣湾广场亚朵酒店", "city": "南昌", "kind": "hotel", "p": [28.699241, 115.862601], "address": "红谷滩区丰和中大道1859号", "note": "1/1入住、1/3退房；已确认2晚。", "navigationQuery": "南昌 南昌红谷滩铜锣湾广场亚朵酒店", "approx": true}, "museum": {"name": "江西省博物馆（新馆）", "city": "南昌", "kind": "sight", "p": [28.70925, 115.87695], "address": "红谷滩区赣江北大道698号", "note": "元旦需预约，9:00–17:00，16:00停止入馆；认准新馆。", "navigationQuery": "南昌 江西省博物馆 赣江北大道698号", "approx": true}, "pavilion": {"name": "滕王阁（南门附近）", "city": "南昌", "kind": "sight", "p": [28.682834, 115.875882], "address": "东湖区仿古街", "note": "以日间票入园为主；通常17:30停止日场检票，当日公告为准。", "navigationQuery": "南昌 滕王阁景区", "approx": true}, "wanfang": {"name": "万方圆拌粉瓦罐汤（滕王阁店）", "city": "南昌", "kind": "restaurant", "p": null, "address": "东湖区榕门路229号（公开报道地址，出发前核实）", "note": "拌粉现拌不放辣椒、辣油；皮蛋肉饼汤、鸡蛋肉饼汤优先。", "navigationQuery": "南昌 万方圆拌粉瓦罐汤 滕王阁", "approx": true}, "wanshou": {"name": "万寿宫历史文化街区", "city": "南昌", "kind": "sight", "p": [28.677488, 115.882168], "address": "西湖区中山路273号一带", "note": "夜间古街、铁柱万寿宫外观，步行逛珠宝街。", "navigationQuery": "南昌 万寿宫历史文化街区", "approx": true}, "zhubao": {"name": "珠宝街 · 小平夫妻粽子／陈记手工绿豆饼", "city": "南昌", "kind": "restaurant", "p": null, "address": "西湖区珠宝街；陈记绿豆饼公开地址为珠宝街71号", "note": "白糖糕、原味绿豆饼、无辣粽子；糊羹必须确认汤底不辣。", "navigationQuery": "南昌 南昌珠宝街", "approx": true}, "museum8": {"name": "南昌八一起义纪念馆（可选）", "city": "南昌", "kind": "sight", "p": [28.678039, 115.884587], "address": "西湖区中山路380号", "note": "若有夜场预约且体力允许，参观45–60分钟；不耽误八一广场。", "navigationQuery": "南昌 南昌八一起义纪念馆", "approx": true}, "bayi": {"name": "八一广场", "city": "南昌", "kind": "sight", "p": [28.677228, 115.899639], "address": "东湖区八一大道317号", "note": "免费广场、八一起义纪念塔和夜景。", "navigationQuery": "南昌 八一广场", "approx": true}, "haihun": {"name": "海昏侯国遗址公园（游客中心区域）", "city": "南昌", "kind": "sight", "p": [29.023101, 115.925127], "address": "新建区紫金大道1号", "note": "区域坐标；实际导航到游客中心，不要直接开进遗址。", "navigationQuery": "南昌 南昌汉代海昏侯国遗址公园游客中心", "approx": true}, "haihunmuseum": {"name": "海昏侯国遗址博物馆", "city": "南昌", "kind": "sight", "p": [29.033191, 115.934951], "address": "新建区大塘坪乡，遗址公园内", "note": "金饼、马蹄金、简牍、青铜器；从游客中心坐观光车。", "navigationQuery": "南昌 海昏侯国遗址博物馆", "approx": true}, "foodhaihun": {"name": "海昏食邑／园区餐饮区", "city": "南昌", "kind": "restaurant", "p": null, "address": "海昏侯国遗址公园内", "note": "到园先确认营业、清汤面或白米饭＋现做无辣菜；自备面包、水果作备用。", "navigationQuery": "南昌 海昏侯国遗址公园 海昏食邑", "approx": true}, "tangwali": {"name": "堂瓦里·传统赣菜（第一街区店）", "city": "南昌", "kind": "restaurant", "p": null, "address": "红谷滩区江报路红谷凯旋1期6栋1层114室", "note": "有瓦罐汤、粉蒸肉、白糖糕。常规赣菜偏辣，要求厨房确认完全不辣才点；否则换清汤米粉或蒸菜。", "navigationQuery": "南昌 堂瓦里 第一街区店", "approx": true}}, "coordinateNote": "点位为参考位置（高德坐标转换为 WGS84；省博采用 OpenStreetMap 新馆点位），海昏侯游客中心为区域示意、个别餐厅坐标未核实不标点。彩色虚线只连接到访顺序，不是实际道路；请用高德导航抵达正确入口。", "days": [{"date": "2027-01-01", "stops": ["station", "hotel", "museum", "pavilion", "wanfang", "wanshou", "zhubao", "museum8", "bayi", "hotel"], "legs": ["打车约14.3km／21分钟（参考）", "打车约2.7km／6分钟（参考）", "打车约6.2km／9分钟（参考）", "步行至附近晚餐", "步行逛老街", "步行小吃街", "步行·可选夜场", "步行/地铁/打车", "打车/地铁回酒店"]}, {"date": "2027-01-02", "stops": ["hotel", "haihun", "haihunmuseum", "foodhaihun", "haihun", "hotel", "tangwali", "hotel"], "legs": ["预约车辆 单程约48km，约53分钟（不含节日等车）", "景区观光车", "园内午餐", "观光车→墓园→游客中心", "约48km／52分钟（参考）", "晚餐候选店", "回酒店"]}, {"date": "2027-01-03", "stops": ["hotel", "station"], "legs": ["打车约15.7km／24分钟（参考）；节日留60分钟含等车"]}], "cityDays": {"南昌": [0, 1, 2]}}, "cityCenters": {"南昌": [28.699241, 115.862601]}, "focusCities": ["南昌"], "weather": {"status": "出行前查南昌逐日天气与降雨，冬季赣江边风大。", "clothing": "保暖外套、雨具、防滑鞋；海昏侯室内外切换，带饮水。"}, "transport_notes": ["车次发车时间来自订单截图，2个到站时刻来自公开参考时刻，均请以12306最终通知为准。", "建议南昌西—酒店及跨江打车，老城区步行/地铁1号线，海昏侯提前预约往返车辆。", "路线查询（参考坐标）：1/1南昌西→酒店→省博→滕王阁约23.2km/36分钟（正常行车，未含等待、排队及游玩）；滕王阁→万寿宫→八一馆→八一广场步行约4.9km/58分钟，可把最后一段改地铁；1/2海昏侯往返区域约96.5km/105分钟；1/3返程上站约15.7km/24分钟。以上路线非实时、海昏侯入口位置须现场导航；每日时间表已预留节日缓冲。"], "bookings": [{"date": "2027-01-01", "number": "G213", "from": "杭州东", "to": "南昌西", "departure": "08:37", "arrival": "10:38（参考）", "status": "已支付；3张"}, {"date": "2027-01-03", "number": "T1352", "from": "南昌西", "to": "杭州东", "departure": "10:49", "arrival": "13:45（参考）", "status": "已支付；3张"}], "hotels": [{"city": "南昌", "dates": "1/1—1/3（2晚）", "name": "南昌红谷滩铜锣湾广场亚朵酒店", "address": "丰和中大道1859号", "status": "已确认，实付843.84元", "bookingDetails": "行政双床房、含1份早餐、订单标注2人入住。火车订单为3人，请出发前确认第三位入住规则、早餐与可能补费。"}], "budget": {"items": [{"category": "2晚住宿", "description": "酒店实付，早餐与第三位入住可能补差", "amount": 843.84, "reliability": "已确认订单"}, {"category": "往返火车", "description": "车票已支付，截图没有金额，本项不计入合计", "amount": 0, "reliability": "金额未提供（非0元票价）"}, {"category": "打车/海昏侯包车", "description": "节日三人往返接驳占位；需现场询价", "amount": 600, "reliability": "估算"}, {"category": "餐饮", "description": "3人两晚三天，含简餐与零辣赣菜", "amount": 500, "reliability": "估算"}, {"category": "门票/观光车/讲解", "description": "海昏侯、滕王阁等；省博与八一广场免费。儿童优惠、官方讲解等按实核", "amount": 450, "reliability": "估算"}, {"category": "机动", "description": "额外早餐、行李寄存及其他", "amount": 200, "reliability": "估算"}], "range": "合计是已付酒店 + 市内可变预算上限占位，不含已支付往返车票（金额未提供），不是最终总费用。", "total": 2593.84, "perPerson": 864.61}, "tips": ["预约清单：江博预约微信小程序（1/1 13时附近）；海昏侯国景区官方购票小程序（1/2）；滕王阁游客中心官方购票（1/1 日场）；南昌八一起义纪念馆公众号（可选夜场）。均尚未代为预约。", "点餐统一口令：我们完全不吃辣，不要辣椒、辣椒粉、辣椒油、豆瓣酱、辣酱、青红椒和辣味浇头；已经用辣椒腌制或汤底带辣的菜请不要上。请单独做，不是微辣。", "安全零辣优先：清汤米粉、原味瓦罐肉饼汤（问是否加胡椒/辣椒）、原味白糖糕、绿豆饼、无辣粽子、清蒸鱼/蒸蛋；粉蒸肉和拌粉须确认腌料/拌料，水煮、酱板鸭、辣炒粉、藕片默认不选。", "元旦热门景点易售罄，先订三处核心景点：省博、海昏侯、滕王阁；若1/1省博无票，先核1/2午后省博场次和1/1海昏侯余票。若可整体互换，则1/1抵南昌西后直接赴海昏侯（行李寄存提前确认，目标13:00前入园，缩短为重点博物馆和墓园），1/2为市区完整一日；如无法互换，则以实际预约为准，缩减可选景点，不承诺必能入馆。", "建议1/1优先博物馆：若列车晚点，按入馆预约时间直奔省博，先询问馆内寄存或酒店寄存，缩短午餐；若滕王阁日场赶不及看外观。", "公开页面不含姓名、电话、订单号、截图。"], "sources": [{"title": "省博元旦开馆与预约公告（江西省博物馆，南昌广播电视台转载）", "url": "https://m.itouchtv.cn/article/5c1a88aafb3f299049a0227b61b900af"}, {"title": "南昌地铁1号线沿线景点：八一广场、八一馆、万寿宫、滕王阁", "url": "https://www.ncmtr.com/zdts_1/9.html"}, {"title": "海昏侯票价、观光车与开放时段参考", "url": "https://nc.bendibao.com/tour/jingdianbao/"}, {"title": "G213公开时刻参考", "url": "https://train.qunar.com/train/tickets/hangzhoudong-to-nanchangxi/2026-12-28"}, {"title": "T1352公开时刻参考", "url": "https://huoche.qunar.com/train/timetable/T1352"}, {"title": "亚朵酒店地址及高德点位", "url": "https://www.amap.com/place/B0GDHSYGAT"}, {"title": "省博新馆 OpenStreetMap 点位", "url": "https://mapcarta.com/zh/W971091001"}, {"title": "海昏侯国遗址公园高德区域定位", "url": "https://www.amap.com/place/B0FFMDGTPG"}, {"title": "海昏侯国遗址博物馆高德点位", "url": "https://www.amap.com/place/B0FFMAHLBA"}, {"title": "滕王阁南门导航参考", "url": "https://ditu.amap.com/place/B03170S3JP"}, {"title": "万寿宫街区点位", "url": "https://ditu.amap.com/place/B0FFH2KZQN"}, {"title": "八一广场点位", "url": "https://ditu.amap.com/place/B031704RAC"}, {"title": "八一起义纪念馆点位", "url": "https://www.amap.com/place/B031704VYJ"}, {"title": "南昌西站点位", "url": "https://www.amap.com/place/B03170UJ1R"}, {"title": "南昌发布：美食街（白糖糕、瓦罐汤、绿豆饼）", "url": "https://finance.sina.cn/2024-05-08/detail-inaupqtm0609586.d.html"}, {"title": "万方圆滕王阁店及地址（历史报道，营业现况待核）", "url": "https://www.sohu.com/a/344990251_140600"}, {"title": "珠宝街与小平夫妻粽子报道", "url": "https://jx.sina.cn/news/2023-05-26/detail-imyvaine4752488.d.html?cid=40742&node_id=40742&oid=5_leso&vt=4"}, {"title": "堂瓦里第一街区店菜品及地址参考", "url": "https://gs.ctrip.com/html5/you/foods/nanchang175/18980530.html"}, {"title": "秋水广场喷泉停修通告（2026-12-31至2027-01-11）", "url": "https://jx.ifeng.com/c/8z9R5XdOc6F"}, {"title": "南昌之星摩天轮暂停开放公告", "url": "https://travel.sohu.com/a/1093919000_393071"}], "overview": {"stops": [{"name": "南昌", "p": [28.699241, 115.862601], "date": "01-01 / 01-02 / 01-03", "stay": "01-01、01-02住宿", "spots": ["江西省博物馆（新馆）", "滕王阁（南门附近）", "万寿宫历史文化街区", "南昌八一起义纪念馆（可选）", "八一广场", "海昏侯国遗址公园（游客中心区域）", "海昏侯国遗址博物馆"], "restaurants": ["万方圆拌粉瓦罐汤（滕王阁店）", "珠宝街 · 小平夫妻粽子／陈记手工绿豆饼", "海昏食邑／园区餐饮区", "堂瓦里·传统赣菜（第一街区店）"]}], "legs": []}}</script><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>(function(){
+  'use strict';
+  const data=JSON.parse(document.getElementById('daily-route-data').textContent);
+  const config=data.dailyRoutes, points=config.points, days=config.days;
+  const colors=['#a45b2c','#26776b','#365e98'];
+  const tabs=document.getElementById('map-tabs'), list=document.getElementById('top-route-list'), status=document.getElementById('map-status'), node=document.getElementById('trip-map');
+  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+  const mapped=p=>Array.isArray(p.p)&&p.p.length===2&&p.p.every(Number.isFinite);
+  const nav=p=>{const a=el('a','高德导航 ↗');a.href='https://www.amap.com/search?query='+encodeURIComponent(p.navigationQuery||p.name);a.target='_blank';a.rel='noopener noreferrer';return a};
+  let map,layer,tileFailed=false;
+  if(window.L){
+    node.replaceChildren();
+    map=L.map(node,{scrollWheelZoom:false});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map).on('tileerror',()=>{tileFailed=true;status.textContent='底图暂不可用，仍可使用路线点位和高德导航。'});
+    layer=L.layerGroup().addTo(map);
+  }else{
+    node.textContent='地图组件暂不可用；请查看下方完整路线和高德导航。';
+  }
+  function render(index){
+    const indices=index===-1?days.map((_,i)=>i):[index];
+    tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.day)===index)));
+    list.replaceChildren();
+    const visits=new Map();
+    let missing=0;
+    if(layer)layer.clearLayers();
+    indices.forEach(i=>{
+      const r=days[i];
+      if(index===-1){const title=el('li',data.days[i].date.slice(5)+'｜'+data.days[i].theme);title.className='route-heading';list.append(title)}
+      let previous=null;
+      r.stops.forEach((id,j)=>{
+        const p=points[id],item=el('li');item.className='map-stop';
+        item.append(el('b',String(j+1)+' · '+p.name),el('small',p.address||''),el('small',p.note||''),nav(p));
+        if(!mapped(p)){item.append(el('small','坐标待核；地图不标点'));missing++}
+        if(j<r.legs.length)item.append(el('small','↓ '+r.legs[j]));
+        list.append(item);
+        if(!mapped(p))return;
+        if(!visits.has(id))visits.set(id,[]);
+        visits.get(id).push({day:i,order:j+1});
+        if(layer&&previous&&previous!==id)L.polyline([points[previous].p,p.p],{color:colors[i],weight:4,dashArray:'7 6',opacity:.85}).addTo(layer).bindPopup(el('span',data.days[i].date.slice(5)+' · '+points[previous].name+' → '+p.name+'（到访顺序示意）'));
+        previous=id;
+      });
+    });
+    if(!layer){status.textContent='地图组件加载失败，日期切换、地点及导航仍可使用。';return;}
+    visits.forEach((v,id)=>{
+      const p=points[id], detail=el('div');
+      detail.append(el('b',p.name),el('p',p.address||''),el('p',p.note||''),el('small',v.map(x=>data.days[x.day].date.slice(5)+' 第'+x.order+'站').join(' · ')),el('p',''),nav(p));
+      const icon=p.kind==='hotel'?'宿':p.kind==='station'?'站':p.kind==='restaurant'?'餐':index===-1?'景':v.map(x=>x.order).join('/');
+      const color=p.kind==='hotel'?'#254a48':p.kind==='restaurant'?'#a45b2c':colors[v[0].day];
+      const mark=L.marker(p.p,{title:p.name,icon:L.divIcon({className:'trip-pin',html:'<span style="background:'+color+'">'+icon+'</span>',iconSize:[34,34],iconAnchor:[17,17]})}).addTo(layer).bindPopup(detail);
+      mark.bindTooltip(el('span',p.name),{permanent:index!==-1&&p.kind==='sight',direction:'top',offset:[0,-18],className:'city-sight-label'});
+    });
+    if(visits.size)map.fitBounds([...visits.keys()].map(id=>points[id].p),{padding:[45,45],maxZoom:13});
+    status.textContent=(tileFailed?'部分底图可能无法加载；':'')+'点击点位查看介绍及高德导航。'+(missing?'本路线部分餐厅未核坐标，保留清单与导航。':'')+' 虚线为到访顺序，不是实际道路。';
+  }
+  [['全部路线',-1],...days.map((d,i)=>[d.date.slice(5).replace('-','/')+' '+data.days[i].weekday,i])].forEach(([label,i])=>{
+    const b=el('button',label);b.type='button';b.dataset.day=i;b.setAttribute('aria-pressed','false');b.onclick=()=>render(i);tabs.append(b);
+  });
+  render(0);
+})();
+</script>
+<script>(function(){
+  'use strict';
+  const data=JSON.parse(document.getElementById('daily-route-data').textContent);
+  const config=data.dailyRoutes, points=config.points;
+  const modal=document.getElementById('city-journey');
+  const title=document.getElementById('city-title'), tabs=document.getElementById('city-dates');
+  const content=document.getElementById('city-content'), routes=document.getElementById('city-route-list');
+  const mapNode=document.getElementById('city-map'), status=document.getElementById('city-map-status');
+  let map,layer,city,currentIndex,focusBack,localOnly=true;
+  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
+  const link=(name)=>{const n=el('a','在高德查看 ↗');n.href='https://www.amap.com/search?query='+encodeURIComponent(name);n.target='_blank';n.rel='noopener noreferrer';return n;};
+  const sights=new Set(Object.keys(points).filter(id=>points[id].kind==='sight'));
+  const restaurants=new Set(Object.keys(points).filter(id=>points[id].kind==='restaurant'));
+  const mapped=p=>Array.isArray(p.p)&&p.p.length===2&&p.p.every(Number.isFinite);
+  const prefix=id=>restaurants.has(id)?'餐饮 · ':sights.has(id)?'★ ':'';
+  function overviewRoute(){return {stops:[...new Set(config.cityDays[city].flatMap(i=>config.days[i].stops))].filter(id=>points[id].city===city),legs:[]};}
+  function visitDates(id){return config.cityDays[city].filter(i=>config.days[i].stops.includes(id)).map(i=>data.days[i].date.slice(5).replace("-","/")).join("、");}
+  function fit(){
+    if(!map)return;
+    const r=currentIndex===-1?overviewRoute():config.days[currentIndex];
+    let nodes=r.stops.map(id=>points[id]).filter(mapped);
+    if(localOnly)nodes=nodes.filter(p=>p.city===city);
+    if(!nodes.length)nodes=r.stops.map(id=>points[id]).filter(mapped);if(!nodes.length){map.setView([35,105],4);return;}
+    map.invalidateSize();map.fitBounds(nodes.map(p=>p.p),{padding:[42,42],maxZoom:13});
+    document.getElementById('city-local').setAttribute('aria-pressed',String(localOnly));
+    document.getElementById('city-whole').setAttribute('aria-pressed',String(!localOnly));
+  }
+  function render(index){
+    currentIndex=index;const overview=index===-1;const day=overview?{date:"",weekday:"",theme:city+"全部游玩地点",stay:"详见各日安排",activities:config.cityDays[city].flatMap(i=>data.days[i].activities.map(a=>({time:data.days[i].date+" · "+a.time,description:a.description})))}:data.days[index],r=overview?overviewRoute():config.days[index];
+    document.getElementById("city-whole").textContent=overview?"全城总览":"当天全程";
+    document.querySelector("#city-route-list").previousElementSibling.textContent=overview?"全城地点与游玩日期":"当天完整路线";
+    tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===index)));
+    content.replaceChildren(el('h3',day.date+' '+day.weekday+'｜'+day.theme),el('p','夜宿：'+day.stay));
+    const timeline=el('div');timeline.className='city-timeline';
+    day.activities.forEach(a=>{const item=el('article');item.append(el('h4',a.time),el('p',a.description));timeline.append(item);});
+    content.append(timeline);
+    routes.replaceChildren();
+    r.stops.forEach((id,i)=>{const p=points[id],li=el('li');li.append(el('strong',prefix(id)+p.name));li.append(el('small','安排日期：'+visitDates(id)));
+      if(p.address)li.append(el('small','地址：'+p.address));
+      li.append(el('small',!mapped(p)?'坐标待核 · 地图暂不标点':p.approx?'待确认具体位置 · 区域示意':'地点位置示意 · 入口以导航为准'));
+      if(p.navigationQuery || !p.approx)li.append(link(p.navigationQuery || p.name));
+      if(i<r.legs.length){const leg=el('p','↓ '+r.legs[i]);leg.className='route-leg';li.append(leg);}
+      routes.append(li);
+    });
+    if(!window.L){mapNode.textContent='地图暂时无法加载，请查看下方完整路线与地点导航。';status.textContent='地图组件加载失败；日期切换和每日行程仍可使用。';document.getElementById('city-local').disabled=true;document.getElementById('city-whole').disabled=true;return;}
+    if(!map){mapNode.replaceChildren();map=L.map(mapNode,{scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map).on('tileerror',()=>{status.textContent='部分底图加载失败；路线标记和下方路线文字仍可查看。';});layer=L.layerGroup().addTo(map);}
+    layer.clearLayers();const missing=r.stops.filter((id,i,a)=>a.indexOf(id)===i&&!mapped(points[id]));status.textContent=config.coordinateNote+(missing.length?' 本次有'+missing.length+'处地点未标点，地址和导航见下方。':'');
+    const unique=new Map();r.stops.forEach((id,i)=>{if(!unique.has(id))unique.set(id,[]);unique.get(id).push(i+1);});
+    unique.forEach((numbers,id)=>{const p=points[id];if(!mapped(p))return;const pop=el('div');pop.append(el('b',numbers.join(' / ')+' · '+p.name),el('p','安排日期：'+visitDates(id)),el('p',p.note || (p.approx?'坐标未核验，标记仅表示区域':'位置示意，具体入口以导航为准')));if(p.navigationQuery || !p.approx)pop.append(link(p.navigationQuery || p.name));
+      L.marker(p.p,{title:p.name,icon:L.divIcon({className:restaurants.has(id)?'trip-pin restaurant-pin':'trip-pin',html:'<span>'+(restaurants.has(id)?'🍴':numbers.join('/'))+'</span>',iconSize:[34,34],iconAnchor:[17,17]})}).addTo(layer).bindPopup(pop).bindTooltip(el('span',prefix(id)+p.name+' · '+visitDates(id)),{permanent:sights.has(id)||restaurants.has(id),direction:'top',offset:[0,-18],className:restaurants.has(id)?'city-restaurant-label':'city-sight-label'});
+    });
+    r.legs.forEach((label,i)=>{if(!mapped(points[r.stops[i]])||!mapped(points[r.stops[i+1]]))return;const color=/航班|飞机|飞行/.test(label)?'#8653ad':/动车|高铁|火车|铁路|卧铺/.test(label)?'#2563a6':'#bd641f';const pop=el('div',label);L.polyline([points[r.stops[i]].p,points[r.stops[i+1]].p],{color,weight:4,dashArray:'7 6'}).addTo(layer).bindPopup(pop);});
+    requestAnimationFrame(fit);
+  }
+  function open(name,index){
+    if(!config.cityDays[name])return;
+    focusBack=document.activeElement;city=name;localOnly=true;title.textContent=city+' · 每日行程';
+    tabs.replaceChildren();const all=el('button','景点与餐厅总览');all.type='button';all.dataset.index=-1;all.onclick=()=>render(-1);tabs.append(all);config.cityDays[city].forEach(i=>{const b=el('button',data.days[i].date.slice(5).replace('-','/')+' '+data.days[i].weekday);b.type='button';b.dataset.index=i;b.onclick=()=>render(i);tabs.append(b);});
+    if(!modal.open)modal.showModal();document.body.classList.add('city-open');
+    render(config.cityDays[city].includes(index)?index:-1);modal.scrollTop=0;
+  }
+  document.getElementById('city-close').onclick=()=>modal.close();
+  modal.addEventListener('close',()=>{document.body.classList.remove('city-open');if(focusBack&&focusBack.isConnected)focusBack.focus();});
+  modal.addEventListener('click',e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)modal.close();}});
+  document.getElementById('city-local').onclick=()=>{localOnly=true;fit();};document.getElementById('city-whole').onclick=()=>{localOnly=false;fit();};
+
+  function fromHash(){
+    if(location.hash.startsWith('#city=')){
+      let name;try{name=decodeURIComponent(location.hash.slice(6));}catch{return;}
+      if(config.cityDays[name])open(name);
+    }else if(modal.open)modal.close();
+  }
+  document.addEventListener('click',e=>{
+    const link=e.target.closest('a[data-city]');
+    if(!link)return;
+    e.preventDefault();
+    const name=link.dataset.city;
+    if(!config.cityDays[name])return;
+    const hash='#city='+encodeURIComponent(name);
+    if(location.hash===hash)open(name);else location.hash=hash;
+  });
+  window.addEventListener('hashchange',fromHash);
+  modal.addEventListener('close',()=>{
+    if(location.hash.startsWith('#city='))history.replaceState(null,'',location.pathname+location.search+'#route-map');
+  });
+  const fallback=document.getElementById('city-fallback');
+  if(!window.L){
+    fallback.hidden=false;
+    const select=document.getElementById('city-select');
+    Object.keys(config.cityDays).forEach(name=>{const option=el('option',name);option.value=name;select.append(option);});
+    select.onchange=()=>{if(select.value)location.hash='#city='+encodeURIComponent(select.value);};
+  }
+  fromHash();
+})();
+</script>
+<script>window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(x=>x.open=true));</script></body></html>
